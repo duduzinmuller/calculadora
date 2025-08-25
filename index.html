@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora Gamer</title>
+    <meta name="description" content="Calculadora com visual gamer cyberpunk" />
+
+    <meta property="og:title" content="Calculadora Gamer" />
+    <meta
+      property="og:description"
+      content="Calculadora com visual gamer cyberpunk"
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --background: 222 84% 5%;
+        --foreground: 180 100% 80%;
+        --card: 222 84% 8%;
+        --card-foreground: 180 100% 90%;
+        --primary: 180 100% 50%;
+        --primary-foreground: 222 84% 5%;
+        --secondary: 300 100% 50%;
+        --secondary-foreground: 222 84% 5%;
+        --accent: 120 100% 50%;
+        --accent-foreground: 222 84% 5%;
+        --muted: 222 84% 15%;
+        --muted-foreground: 180 50% 60%;
+        --border: 222 84% 20%;
+        --radius: 0.75rem;
+      }
+
+      body {
+        font-family: "Orbitron", monospace;
+        background: linear-gradient(
+          135deg,
+          hsl(222, 84%, 5%) 0%,
+          hsl(222, 84%, 8%) 50%,
+          hsl(222, 84%, 5%) 100%
+        );
+        min-height: 100vh;
+      }
+
+      .glow-primary {
+        box-shadow: 0 0 20px hsl(180, 100%, 50%, 0.3),
+          0 0 40px hsl(180, 100%, 50%, 0.1);
+      }
+
+      .glow-secondary {
+        box-shadow: 0 0 20px hsl(300, 100%, 50%, 0.3),
+          0 0 40px hsl(300, 100%, 50%, 0.1);
+      }
+
+      .glow-accent {
+        box-shadow: 0 0 20px hsl(120, 100%, 50%, 0.3),
+          0 0 40px hsl(120, 100%, 50%, 0.1);
+      }
+
+      .btn-glow:hover {
+        transform: translateY(-2px);
+        transition: all 0.3s ease;
+      }
+
+      .display-glow {
+        background: linear-gradient(
+          135deg,
+          hsl(222, 84%, 8%) 0%,
+          hsl(222, 84%, 12%) 100%
+        );
+        border: 2px solid hsl(180, 100%, 50%, 0.3);
+        box-shadow: inset 0 0 20px hsl(180, 100%, 50%, 0.1),
+          0 0 30px hsl(180, 100%, 50%, 0.2);
+      }
+
+      .number-btn {
+        background: linear-gradient(
+          135deg,
+          hsl(222, 84%, 15%) 0%,
+          hsl(222, 84%, 10%) 100%
+        );
+        border: 1px solid hsl(180, 100%, 50%, 0.3);
+        color: hsl(180, 100%, 80%);
+      }
+
+      .number-btn:hover {
+        background: linear-gradient(
+          135deg,
+          hsl(222, 84%, 20%) 0%,
+          hsl(222, 84%, 15%) 100%
+        );
+        box-shadow: 0 0 15px hsl(180, 100%, 50%, 0.4);
+      }
+
+      .operator-btn {
+        background: linear-gradient(
+          135deg,
+          hsl(300, 100%, 50%) 0%,
+          hsl(300, 100%, 40%) 100%
+        );
+        border: 1px solid hsl(300, 100%, 60%);
+        color: hsl(222, 84%, 5%);
+      }
+
+      .operator-btn:hover {
+        background: linear-gradient(
+          135deg,
+          hsl(300, 100%, 60%) 0%,
+          hsl(300, 100%, 50%) 100%
+        );
+        box-shadow: 0 0 20px hsl(300, 100%, 50%, 0.6);
+      }
+
+      .equals-btn {
+        background: linear-gradient(
+          135deg,
+          hsl(120, 100%, 50%) 0%,
+          hsl(120, 100%, 40%) 100%
+        );
+        border: 1px solid hsl(120, 100%, 60%);
+        color: hsl(222, 84%, 5%);
+      }
+
+      .equals-btn:hover {
+        background: linear-gradient(
+          135deg,
+          hsl(120, 100%, 60%) 0%,
+          hsl(120, 100%, 50%) 100%
+        );
+        box-shadow: 0 0 25px hsl(120, 100%, 50%, 0.7);
+      }
+
+      .clear-btn {
+        background: linear-gradient(
+          135deg,
+          hsl(0, 100%, 50%) 0%,
+          hsl(0, 100%, 40%) 100%
+        );
+        border: 1px solid hsl(0, 100%, 60%);
+        color: white;
+      }
+
+      .clear-btn:hover {
+        background: linear-gradient(
+          135deg,
+          hsl(0, 100%, 60%) 0%,
+          hsl(0, 100%, 50%) 100%
+        );
+        box-shadow: 0 0 20px hsl(0, 100%, 50%, 0.6);
+      }
+    </style>
+  </head>
+
+  <body class="flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-md">
+      <div class="text-center mb-8">
+        <h1
+          class="text-4xl font-black bg-gradient-to-r from-cyan-400 via-pink-500 to-lime-400 bg-clip-text text-transparent mb-2"
+        >
+          Calculadora
+        </h1>
+      </div>
+
+      <div
+        class="bg-gradient-to-br from-slate-900 to-slate-800 p-6 rounded-2xl border border-cyan-500/30 glow-primary"
+      >
+        <div class="display-glow rounded-xl p-6 mb-6">
+          <div
+            id="display"
+            class="text-right text-3xl font-bold text-cyan-400 min-h-[2.5rem] flex items-center justify-end font-mono"
+          >
+            0
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-3">
+          <button
+            id="clear"
+            class="clear-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            AC
+          </button>
+          <button
+            id="delete"
+            class="number-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            DEL
+          </button>
+          <button
+            id="divide"
+            class="operator-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            ÷
+          </button>
+          <button
+            id="multiply"
+            class="operator-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            ×
+          </button>
+
+          <!-- Linha 2 -->
+          <button
+            id="seven"
+            class="number-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            7
+          </button>
+          <button
+            id="eight"
+            class="number-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            8
+          </button>
+          <button
+            id="nine"
+            class="number-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            9
+          </button>
+          <button
+            id="subtract"
+            class="operator-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            −
+          </button>
+
+          <!-- Linha 3 -->
+          <button
+            id="four"
+            class="number-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            4
+          </button>
+          <button
+            id="five"
+            class="number-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            5
+          </button>
+          <button
+            id="six"
+            class="number-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            6
+          </button>
+          <button
+            id="add"
+            class="operator-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            +
+          </button>
+
+          <!-- Linha 4 -->
+          <button
+            id="one"
+            class="number-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            1
+          </button>
+          <button
+            id="two"
+            class="number-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            2
+          </button>
+          <button
+            id="three"
+            class="number-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            3
+          </button>
+          <button
+            id="equals"
+            class="equals-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300 row-span-2"
+          >
+            =
+          </button>
+
+          <!-- Linha 5 -->
+          <button
+            id="zero"
+            class="number-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300 col-span-2"
+          >
+            0
+          </button>
+          <button
+            id="decimal"
+            class="number-btn h-14 rounded-xl font-bold text-lg btn-glow transition-all duration-300"
+          >
+            .
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="calculator.js"></script>
+  </body>
+</html>
