@@ -171,11 +171,48 @@
       >
         <div class="display-glow rounded-xl p-6 mb-6">
           <div
+            id="expression"
+            class="text-right text-sm text-cyan-400/70 min-h-[1.5rem] flex items-center justify-end font-mono mb-2"
+          ></div>
+          <div
             id="display"
             class="text-right text-3xl font-bold text-cyan-400 min-h-[2.5rem] flex items-center justify-end font-mono"
           >
             0
           </div>
+        </div>
+
+        <div class="grid grid-cols-5 gap-2 mb-4">
+          <button
+            id="sqrt"
+            class="operator-btn h-12 rounded-xl font-bold text-sm btn-glow transition-all duration-300"
+          >
+            √x
+          </button>
+          <button
+            id="power"
+            class="operator-btn h-12 rounded-xl font-bold text-sm btn-glow transition-all duration-300"
+          >
+            x^y
+          </button>
+          <button
+            id="factorial"
+            class="operator-btn h-12 rounded-xl font-bold text-sm btn-glow transition-all duration-300"
+          >
+            n!
+          </button>
+          <button
+            id="log"
+            class="operator-btn h-12 rounded-xl font-bold text-sm btn-glow transition-all duration-300"
+          >
+            log
+          </button>
+          <button
+            id="percent"
+            class="operator-btn h-12 rounded-xl font-bold text-sm btn-glow transition-all duration-300"
+          >
+            %
+          </button>
         </div>
 
         <div class="grid grid-cols-4 gap-3">
@@ -291,6 +328,25 @@
           >
             .
           </button>
+        </div>
+      </div>
+
+      <div
+        class="bg-gradient-to-br from-slate-900 to-slate-800 p-4 rounded-2xl border border-cyan-500/20 mt-6"
+      >
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="text-cyan-400 font-bold text-sm">HISTÓRICO</h3>
+          <button
+            id="clearHistory"
+            class="text-red-400 hover:text-red-300 text-xs font-bold"
+          >
+            LIMPAR
+          </button>
+        </div>
+        <div id="history" class="max-h-32 overflow-y-auto space-y-1">
+          <p class="text-cyan-400/50 text-xs text-center py-2">
+            Nenhum cálculo ainda
+          </p>
         </div>
       </div>
     </div>
